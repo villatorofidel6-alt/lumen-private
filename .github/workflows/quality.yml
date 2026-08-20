@@ -1,0 +1,39 @@
+name: Validate archived source
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Extract source archive
+        run: mkdir source && tar -xzf lumen-source.tar.gz -C source
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: source/pnpm-lock.yaml
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install dependencies
+        working-directory: source
+        run: pnpm install --frozen-lockfile
+      - name: Type check
+        working-directory: source
+        run: pnpm check
+      - name: Test
+        working-directory: source
+        run: pnpm test
+      - name: Build
+        working-directory: source
+        run: pnpm build
