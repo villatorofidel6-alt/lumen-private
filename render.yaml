@@ -1,68 +1,29 @@
 services:
-
   - type: web
-  
     name: lumen-private
-    
     runtime: node
-    
     plan: free
-    
     buildCommand: tar -xzf lumen-source.tar.gz && pnpm install --frozen-lockfile && pnpm db:migrate && pnpm build
-    
     startCommand: NODE_ENV=production node dist/index.js
-    
     healthCheckPath: /
-    
     envVars:
-    
       - key: NODE_ENV
-      
         value: production
-        
       - key: DATABASE_URL
-      
         sync: false
-        
       - key: JWT_SECRET
-      
         generateValue: true
-        
       - key: LUMEN_LOGIN_PASSWORD
-      
         sync: false
-        
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SERPER_API_KEY
+        sync: false
       - key: TAVILY_API_KEY
-      
         sync: false
-        
       - key: BUILT_IN_FORGE_API_URL
-      
         sync: false
-        
       - key: BUILT_IN_FORGE_API_KEY
-      
         sync: false
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
